@@ -42,7 +42,12 @@ https://marketing-business-roles-mcp.vercel.app/mcp
 
 ## How it works
 
-ChatGPT or Claude sends the brief to `run_team`. The server returns the current stage and its roles. The assistant writes a note for each role, keeps earlier notes, and calls the tool again. After all seven stages, the server checks that all 34 role IDs have notes and asks the assistant to synthesize one deliverable. Coverage checks validate the presence and order of contributions. The quality of each contribution depends on the assistant and the evidence in the brief.
+ChatGPT or Claude sends your brief to `run_team`. Each specialist records a finding, its reason, the supporting detail and its basis (your brief, a source, an assumption or professional judgment). From stage two onward, each specialist identifies an earlier role it reviewed and explains what that finding changes. The server checks that peer references point backward and that every role supplies a finding and reason.
+
+**What you receive** is one report. It opens with the deliverable you requested, explains decisions and consequential disagreements, and closes with a compact table of all 34 findings, reasons and evidence. If a role has little bearing on the brief, its row explains why. Your connected assistant performs the reviews and synthesis. The server checks structure and coverage. Source accuracy depends on the evidence the assistant actually retrieved.
+
+**Example handoff.** For a café launch with a fixed budget and no conversion history, Customer Insights might flag repeat demand as an assumption. Performance Marketing can cite that finding to recommend testing a small campaign before scaling. Marketing Analytics can then propose tracking repeat orders. The final report ties the spend decision to those findings and names the evidence needed to revisit it.
+
 
 ![One brief moving through seven review stages to a consolidated launch plan](team-workflow.gif)
 
