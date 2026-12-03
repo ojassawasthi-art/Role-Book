@@ -1,96 +1,104 @@
 # Marketing & Business Roles MCP
- 
-**Download the full source** — [Marketing-Business-Roles-MCP.zip](Marketing-Business-Roles-MCP.zip). Extract the archive and open the employee-roles-mcp folder before running the commands below.
 
-Give an AI assistant 34 specialist playbooks through one read-only Model Context Protocol server. Choose a role, load its workflow, and ask the assistant to apply it to a brief. Includes 49 supporting guides and templates, from qualifying a lead to reviewing campaign results.
+Give ChatGPT or Claude **one business brief**. The assistant uses the hosted MCP to review it through **34 specialist roles in seven stages**, then returns **one consolidated deliverable**. The catalog also includes 49 detailed field guides.
 
-## Try a business workflow
+**Live MCP endpoint** — copy this URL into your assistant’s custom connector settings:
 
-- **Prospecting:** “Use Lead Hunter to qualify my supplied list of local retailers for launch photography. Return evidence of fit and a public business contact route.”
-- **Campaign planning:** “Use Brand Strategist to position this offer, then ask Creative Director for three campaign concepts within my budget.”
-- **Content operations:** “Use Content Researcher to check these sources, Content Writer to draft the article, and Editor and Fact-Checker to review the claims.”
-- **Measurement:** “Use Marketing Analyst to compare the two cohorts in my pasted data. Point out what the comparison can and cannot establish.”
+~~~text
+https://marketing-business-roles-mcp.vercel.app/mcp
+~~~
 
-The server returns instructions and references. The connected assistant performs the work using its own capabilities. No model API key is required by the server. CRM access, publishing, browsing, outreach, and other integrations are separate client capabilities.
+![Animated overview of one coffee-launch brief passing through 34 roles to produce one launch plan](role-preview.gif)
 
-## Start locally
+[Watch or download the silent video](role-demo.mp4) · [Download all role guides and server code](Marketing-Business-Roles-MCP.zip) · [Deploy on Render](https://render.com/deploy?repo=https://github.com/ojassawasthi-art/marketing-business-roles-mcp)
 
-Install Python 3.12, extract or clone the project, and open its folder.
+## Try it with one brief
+
+> I’m launching a coffee brand for Indian college students. My first-month budget is ₹50,000. Run the full team and return one launch plan with positioning, five Reel hooks, a budget split, owners and a measurement plan. Label assumptions.
+
+The default tool is `run_team`. Your assistant passes the same brief through **discovery → market research → strategy → messaging → production → distribution → measurement and editorial review**. Each role records a contribution or explains why it has little bearing on the brief. The assistant carries those notes forward, resolves conflicting advice and gives you one answer. Tool progress may be visible in the client.
+
+This is a client-driven workflow. Keep the conversation active and enable tool calls. If the client pauses at a tool limit, ask it to resume the existing workflow. The server validates role coverage and stage order. Judgment and writing come from your assistant. Publishing campaigns, contacting prospects or spending money requires separately connected tools and permission.
+
+For a single specialist, ask for that role by name. For a manual example, unzip the package and paste `roles/hook-creator/SKILL.md` from the extracted project into your chat.
+
+## Host your own MCP server
+
+1. Click [Deploy on Render](https://render.com/deploy?repo=https://github.com/ojassawasthi-art/marketing-business-roles-mcp) and sign in. Fork the GitHub repo first if you want to maintain your own copy. For a fork, choose **New → Blueprint** in Render and select your repository.
+2. Review the single web service declared in `render.yaml`. It requests the free plan. Confirm the plan shown in your account and choose **Deploy**. No model API key or database is needed.
+3. Wait for **Live**. Copy the HTTPS URL from the Render service dashboard and append `/mcp`. For example, if Render assigns `https://your-service.onrender.com`, the connector URL is `https://your-service.onrender.com/mcp`.
+4. Add that URL to your client, enable the tools and ask **“List the available marketing roles and load Lead Hunter.”** A successful connection discovers four tools.
+
+The build extracts the checked-in source archive and installs its pinned MCP dependency. The server binds to all interfaces and reads the port supplied by Render. The public endpoint serves the bundled public guides without sign-in. Keep customer briefs in your chat and keep private documents out of the deployed archive.
+
+**If deployment stalls:** Check the Render build log for extraction or dependency errors. If discovery times out after the service has been idle, let it wake up and retry. A browser GET on `/mcp` does not test the MCP handshake. Use the client check below for that.
+
+[Render deployment guide](https://render.com/docs/deploy-to-render) · [Render web services](https://render.com/docs/web-services)
+
+## Connect your assistant
+
+| Client | Setup |
+| --- | --- |
+| ChatGPT | Where enabled for your account, open **Plugins → + → Add custom MCP server**. Enter the HTTPS endpoint, choose the unauthenticated option for this public catalog, review the permissions and create the plugin. |
+| Claude | Open **Customize → Connectors → Add → Custom → Web**. Enter the same endpoint and select **No sign in** for this catalog. |
+| Claude Desktop, local | Follow the local configuration in the source package README. This uses stdio and runs on your computer. |
+
+[ChatGPT setup](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) · [Claude setup](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)
+
+## What the tools return
+
+| Tool | Example input | Result |
+| --- | --- | --- |
+| `run_team` | `{"brief":"Plan a coffee launch"}` | The next review stage. The assistant resubmits accumulated role notes until all 34 are present, then writes one answer. |
+| `list_roles` | `{"query":"lead"}` | Matching names, descriptions and role IDs. An empty query lists the catalog. |
+| `get_role` | `{"role_id":"lead-hunter"}` | The workflow and available guide filenames. |
+| `get_guide` | Role ID and an exact filename from the previous result | A field guide or template the assistant can apply to your brief. |
+
+The server supplies instructions. Research, drafting and analysis take place in the connected assistant. Live browsing, CRM updates and outreach require separate capabilities.
+
+## Run and verify locally
+
+Extract the ZIP and open the `employee-roles-mcp` folder. With Python 3.12 installed:
 
 ~~~sh
 python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python verify.py
+.venv/bin/python server.py --transport http
 ~~~
 
-On Windows use .venv/Scripts/python.exe in place of .venv/bin/python. The verification command starts a local stdio client, checks discovery, reads all roles and guides, and checks rejection of an unknown guide.
+In another terminal in the same folder, run:
 
-### Claude Desktop (local, no hosting)
-
-Merge this entry into the MCP servers section of your Claude Desktop configuration. Replace both paths with absolute paths on your machine (including the .exe on Windows), restart the app, and enable the tools.
-
-~~~json
-{"mcpServers":{"marketing-business-roles":{"command":"/absolute/path/to/.venv/bin/python","args":["/absolute/path/to/server.py"]}}}
+~~~sh
+.venv/bin/python verify.py http://127.0.0.1:8000/mcp
 ~~~
 
-### ChatGPT or Claude with a remote connector
+To test your hosted service, replace the local URL with your actual HTTPS endpoint. On Windows use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 
-Start Streamable HTTP with `.venv/bin/python server.py --transport http`. The default endpoint for local testing is http://127.0.0.1:8000/mcp. From another terminal, run `.venv/bin/python verify.py http://127.0.0.1:8000/mcp`. Alternatively build the included Dockerfile and map port 8000. The container binds to all interfaces; for a local-only Docker run use `docker run --rm -p 127.0.0.1:8000:8000 IMAGE`.
+## Browse the roles
 
-For cloud clients, use a reachable HTTPS /mcp endpoint or a supported tunnel. A GitHub repository URL and a ZIP are source distributions, not connector URLs. The default server only exposes public role materials and has no login. To serve private material, configure access control before exposing the endpoint.
+| Roles 1–17 | Roles 18–34 |
+| --- | --- |
+| HR Operations Expert | Competitive Analysis Researcher |
+| Hook Creator | Sales Closer |
+| Content Researcher | Brand Strategist |
+| Copywriter | Account Manager |
+| Content Writer (Human-Voice Edition) | Creative Director |
+| Algorithms Researcher | Graphic Designer |
+| Media Researcher | Scriptwriter |
+| Lead Hunter | Content Producer |
+| Video Editor | Creative Project Manager |
+| Content Manager | PR and Media Relations Specialist |
+| Social Media Manager | Influencer and Partnerships Manager |
+| SEO Writer | Performance Marketer |
+| SEO Specialist | Marketing Analyst |
+| Web Developer | Email and CRM Manager |
+| General Researcher | Customer Insights Researcher |
+| Memes Researcher | Conversion Rate Optimization Specialist |
+| Trends Researcher | Editor and Fact-Checker |
 
-- ChatGPT: where your plan and workspace permit custom servers, open Plugins, select Add custom MCP server and enter the HTTPS endpoint. See [OpenAI's connection guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
-- Claude: open Customize → Connectors → Add custom connector and enter the same endpoint. See [Anthropic's remote connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+## Contributing and license
 
-## Tool interface
+Edit a role’s Markdown workflow or reference files inside the extracted project, update the catalog when filenames change, and run the verifier. Rebuild the ZIP with `employee-roles-mcp/` as its top-level folder and omit local environments, caches and Git metadata. Submit the updated archive in a pull request and describe which role or server behavior changed. The Render build reads that archive on deployment.
 
-| Tool | Input | Returns |
-|---|---|---|
-| list_roles | Optional query | Role IDs, titles and descriptions |
-| get_role | Exact role ID | Core workflow and available guide filenames |
-| get_guide | Role ID and listed filename | Specific field guide or template |
-
-## Role directory
-
-1. [HR Operations Expert](roles/hr-operations-expert/SKILL.md)
-2. [Hook Creator](roles/hook-creator/SKILL.md)
-3. [Content Researcher](roles/content-researcher/SKILL.md)
-4. [Copywriter](roles/copywriter/SKILL.md)
-5. [Content Writer (Human-Voice Edition)](roles/content-writer/SKILL.md)
-6. [Algorithms Researcher](roles/algorithms-researcher/SKILL.md)
-7. [Media Researcher](roles/media-researcher/SKILL.md)
-8. [Lead Hunter](roles/lead-hunter/SKILL.md)
-9. [Video Editor](roles/video-editor/SKILL.md)
-10. [Content Manager](roles/content-manager/SKILL.md)
-11. [Social Media Manager](roles/social-media-manager/SKILL.md)
-12. [SEO Writer](roles/seo-writer/SKILL.md)
-13. [SEO Specialist](roles/seo-specialist/SKILL.md)
-14. [Web Developer](roles/web-developer/SKILL.md)
-15. [General Researcher](roles/general-researcher/SKILL.md)
-16. [Memes Researcher](roles/memes-researcher/SKILL.md)
-17. [Trends Researcher](roles/trends-researcher/SKILL.md)
-18. [Competitive Analysis Researcher](roles/competitive-analysis-researcher/SKILL.md)
-19. [Sales Closer](roles/sales-closer/SKILL.md)
-20. [Brand Strategist](roles/brand-strategist/SKILL.md)
-21. [Account Manager](roles/account-manager/SKILL.md)
-22. [Creative Director](roles/creative-director/SKILL.md)
-23. [Graphic Designer](roles/graphic-designer/SKILL.md)
-24. [Scriptwriter](roles/scriptwriter/SKILL.md)
-25. [Content Producer](roles/content-producer/SKILL.md)
-26. [Creative Project Manager](roles/creative-project-manager/SKILL.md)
-27. [PR and Media Relations Specialist](roles/pr-and-media-relations-specialist/SKILL.md)
-28. [Influencer and Partnerships Manager](roles/influencer-and-partnerships-manager/SKILL.md)
-29. [Performance Marketer](roles/performance-marketer/SKILL.md)
-30. [Marketing Analyst](roles/marketing-analyst/SKILL.md)
-31. [Email and CRM Manager](roles/email-and-crm-manager/SKILL.md)
-32. [Customer Insights Researcher](roles/customer-insights-researcher/SKILL.md)
-33. [Conversion Rate Optimization Specialist](roles/conversion-rate-optimization-specialist/SKILL.md)
-34. [Editor and Fact-Checker](roles/editor-and-fact-checker/SKILL.md)
-
-## Contributing
-
-For changes to a role, edit its SKILL.md or references and keep catalog.json in sync. For a new role include its license and update the catalog and role count in verify.py. Run both transport checks before opening a pull request. Use fictional examples or material you have permission to share.
-
-## License
-
-MIT. Each role retains its original copyright notice in its own LICENSE file.
+[MIT license](LICENSE). Each role includes its original license notice.

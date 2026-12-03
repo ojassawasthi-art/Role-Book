@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: marketing-business-roles-mcp
+    runtime: python
+    plan: free
+    buildCommand: python -m zipfile -e Marketing-Business-Roles-MCP.zip . && python -m pip install -r employee-roles-mcp/requirements.txt
+    startCommand: python employee-roles-mcp/server.py --transport http
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.12.12
