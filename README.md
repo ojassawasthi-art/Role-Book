@@ -91,6 +91,24 @@ Ask for a specialist by name, or pass the exact role ID to `get_role`.
 | 33 | Conversion Rate Optimization Specialist | `conversion-rate-optimization-specialist` | Identify conversion friction and design a measurable experiment. |
 | 34 | Editor and Fact-Checker | `editor-and-fact-checker` | Check claims, sources, and clarity before publication. |
 
+## Role Book Editorial
+
+Ojas Awasthi’s editorial integration brings the research and review methods of Claude Blog and the project-aware workflows of Codex Blog into the Role Book MCP server. Start with one topic, article or export. Choose a focused editor or let all 34 roles review the work and return one deliverable.
+
+> Use Role Book Editorial to write a beginner’s guide to buying coffee beans in India. Use the full team. Put the article first, followed by sources, claims to verify and the team’s findings.
+
+| Tool | What to send | What happens |
+| --- | --- | --- |
+| `list_blog_workflows` | `{}` | Discover 30 editorial modes and their Role Book owners. |
+| `run_blog` | `{"brief":"Review this draft against its sources…","mode":"factcheck","full_team":false}` | The assistant applies the fact-check workflow to the draft and sources you supply. |
+| `run_blog` | `{"brief":"Draft a guide for first-time coffee buyers","mode":"write"}` | The seven-stage team review feeds one article with evidence and reasons. |
+
+The 30 modes cover planning, drafting, editing, search, multilingual content, distribution and measurement. Source material, account access and execution tools come from the connected client. For example, supply a Search Console export for decay analysis or connect an authorized analytics tool. The server exposes editorial instructions and validates team handoffs. It does not connect to a CMS or publish an article by itself.
+
+Existing users can refresh the MCP tools in their client to discover the two editorial tools alongside the four original tools. The endpoint stays the same.
+
+**Project credits.** Role Book integration and orchestration by Ojas Awasthi. Editorial methods draw on [Claude Blog by AgriciDaniel](https://github.com/AgriciDaniel/claude-blog) and [Codex Blog](https://github.com/ojassawasthi-art/codex-blog). Pinned source revisions and original notices are in the source package’s `editorial/` directory.
+
 ## Quick start
 
 1. Copy the live endpoint below.
@@ -177,7 +195,7 @@ The GitHub root contains the README, media, MIT license, source ZIP and the Rend
 1. Click [Deploy on Render](https://render.com/deploy?repo=https://github.com/ojassawasthi-art/Role-Book) and sign in. Fork the GitHub repo first if you want to maintain your own copy. For a fork, choose **New → Blueprint** in Render and select your repository.
 2. Review the single web service declared in `render.yaml`. It requests the free plan. Confirm the plan shown in your account and choose **Deploy**. No model API key or database is needed.
 3. Wait for **Live**. Copy the HTTPS URL from the Render service dashboard and append `/mcp`. For example, if Render assigns `https://your-service.onrender.com`, the connector URL is `https://your-service.onrender.com/mcp`.
-4. Add that URL to your client, enable the tools and ask **“List the available marketing roles and load Lead Hunter.”** A successful connection discovers four tools.
+4. Add that URL to your client, enable the tools and ask **“List the available marketing roles and load Lead Hunter.”** A successful connection discovers six tools.
 
 The build extracts the checked-in source archive and installs its pinned MCP dependency. The server binds to all interfaces and reads the port supplied by Render. The public endpoint serves the bundled public guides without sign-in. Use only material intended for public distribution in the deployed archive.
 
