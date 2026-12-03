@@ -1,8 +1,54 @@
-# Role Book
+<p align="center"><img src="role-book-banner.png" width="100%" alt="Role Book workflow. A brief goes through seven stages of specialist review and becomes one report with findings and reasons."></p>
+
+<h1 align="center">Role Book</h1>
+
+<p align="center"><strong>A collaborative research and planning toolkit for ChatGPT and Claude.</strong><br>
+Bring a business decision. See what each specialist found, why it matters, and how the team reached its recommendation.</p>
+
+<p align="center">
+<a href="#quick-start">Install</a> · <a href="#see-it-in-action">Demo</a> · <a href="#workflows">Workflows</a> · <a href="#specialist-guides">Specialist guides</a> · <a href="#pricing">Pricing</a> · <a href="#how-it-works">How it works</a> · <a href="#faq">FAQ</a>
+</p>
+
+<p align="center">
+<img alt="34 specialist roles" src="https://img.shields.io/badge/specialists-34-6259A7">
+<img alt="49 field guides" src="https://img.shields.io/badge/field_guides-49-277356">
+<img alt="Protocol MCP" src="https://img.shields.io/badge/protocol-MCP-355982">
+<a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-C79F38"></a>
+<a href="https://github.com/ojassawasthi-art/Role-Book/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ojassawasthi-art/Role-Book?style=flat"></a>
+</p>
 
 Role Book gives founders, marketers and small teams access to **34 specialist role playbooks and 49 field guides** through one Model Context Protocol (MCP) connector. Give your assistant a brief and ask for the full team, or call on one specialist for a focused task.
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Self-host](#host-your-own-mcp-server) · [Languages and source files](#languages-and-source-files) · [Download source](Marketing-Business-Roles-MCP.zip)
+
+## What you get
+
+- **A decision you can trace.** Read the recommendation first, then follow it back to the roles, reasons and evidence behind it.
+- **A review across disciplines.** Later specialists can challenge an earlier assumption. A marketer proposing a larger spend, for example, can see whether Customer Insights has evidence of repeat demand.
+- **A useful record of uncertainty.** The findings distinguish information from your brief, sourced claims, assumptions and professional judgment.
+- **Reusable role materials.** Open a playbook or a field guide when you need a narrower deliverable, such as an interview plan or a lead qualification scorecard.
+
+## See it in action
+
+![Animated coffee launch example moving from one brief through specialist review to a launch plan](role-preview.gif)
+
+**Example brief:** “I have ₹50,000 to launch a coffee brand on one campus. Which channel should I test first, and what would justify spending more?”
+
+**Illustrative finding:** If the brief contains no repeat-purchase data, Customer Insights can flag repeat demand as an assumption. Performance Marketing can use that finding to propose a limited trial. Marketing Analytics can define how to track second purchases before the team recommends expanding the budget.
+
+[Watch the 15-second video](role-demo.mp4) · [Follow all seven stages](#how-it-works)
+
+## Workflows
+
+| When you need | Ask Role Book | What to look for |
+| --- | --- | --- |
+| A team decision | “Run the full team on my launch brief.” | One plan, key disagreements, and a reasoned finding from each role |
+| A specialist deliverable | “Use only Lead Hunter to qualify this supplied list of cafés.” | A scorecard and evidence of fit |
+| A reusable working document | “Load Content Researcher and show me the guide for building a brief.” | A field guide you can apply in your own workflow |
+
+## Specialist guides
+
+Ask **“List the roles for content research”**, choose a role ID, then ask **“Load that role and show me its available guides.”** Select a filename from the result. You can also download the source package and read the Markdown files in `roles/<role-id>/references/`.
 
 ## Quick start
 
@@ -159,3 +205,17 @@ docker run --rm -p 127.0.0.1:8000:8000 role-book
 Edit a role’s Markdown workflow or reference files inside the extracted project, update the catalog when filenames change, and run the verifier. Rebuild the ZIP with `employee-roles-mcp/` as its top-level folder and omit local environments, caches and Git metadata. Submit the updated archive in a pull request and describe which role or server behavior changed. The Render build reads that archive on deployment.
 
 [MIT license](LICENSE). Each role includes its original license notice.
+
+## Pricing
+
+Role Book is MIT-licensed and the server requires no model API key. Your AI client supplies the model and sets its own plan limits. If you deploy your own instance, review the hosting provider’s plan and usage terms.
+
+## FAQ
+
+**Do I have to call 34 roles myself?** Give the connected assistant one brief and ask it to run the full team. It carries the findings through the stages. If the client pauses, ask it to resume in the same chat.
+
+**Can I see why the team chose a recommendation?** The full-team workflow asks for the decision, material disagreements and a table covering each role’s finding, reason and evidence or assumption.
+
+**Do I need to install Python?** The hosted connector works with its HTTPS URL. Python is used for local development and the verification script.
+
+**Where do I enter an OAuth client ID?** The public server uses unauthenticated access. Choose **No authentication** in ChatGPT or **No sign in** in Claude. The setup GIFs in [Quick start](#quick-start) show both paths.
