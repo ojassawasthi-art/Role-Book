@@ -278,3 +278,11 @@ Role Book is MIT-licensed and the server requires no model API key. Your AI clie
 **Do I need to install Python?** The hosted connector works with its HTTPS URL. Python is used for local development and the verification script.
 
 **Where do I enter an OAuth client ID?** The public server uses unauthenticated access. Choose **No authentication** in ChatGPT or **No sign in** in Claude. The setup GIFs in [Quick start](#quick-start) show both paths.
+
+## Role Book Motion by Ojas Awasthi
+
+> Use Role Book Motion to create a silent 12-second jewellery opener in 9:16. Show the full necklace in the first frame and export an MP4.
+
+On the hosted connector, `run_motion` accepts your brief and lists the available files. Your coding agent uses `get_motion_file` to read the workflow, choose an HTML starter and build the animation in your workspace. With the export dependencies installed, the agent can render the sequence to MP4.
+
+The integration includes seven HTML starters for openers and explainers. Integration by **Ojas Awasthi**. Original skill, starters, artwork and scripts by **Bang Tutorial**. [Bang Motion 1.19.0 and MIT license](https://github.com/bangtutorial/bang-motion/tree/c1aa65e921c970d858705fcb4a53a8294d1a4131)
