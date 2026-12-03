@@ -6,7 +6,7 @@
 Bring a business decision. See what each specialist found, why it matters, and how the team reached its recommendation.</p>
 
 <p align="center">
-<a href="#quick-start">Install</a> · <a href="#see-it-in-action">Demo</a> · <a href="#workflows">Workflows</a> · <a href="#specialist-guides">Specialist guides</a> · <a href="#pricing">Pricing</a> · <a href="#how-it-works">How it works</a> · <a href="#faq">FAQ</a>
+<a href="#quick-start">Install</a> · <a href="#see-it-in-action">Demo</a> · <a href="#workflows">Workflows</a> · <a href="#all-34-roles">All 34 roles</a> · <a href="#specialist-guides">Specialist guides</a> · <a href="#pricing">Pricing</a> · <a href="#how-it-works">How it works</a> · <a href="#faq">FAQ</a>
 </p>
 
 <p align="center">
@@ -49,6 +49,47 @@ Role Book gives founders, marketers and small teams access to **34 specialist ro
 ## Specialist guides
 
 Ask **“List the roles for content research”**, choose a role ID, then ask **“Load that role and show me its available guides.”** Select a filename from the result. You can also download the source package and read the Markdown files in `roles/<role-id>/references/`.
+
+## All 34 roles
+
+Ask for a specialist by name, or pass the exact role ID to `get_role`.
+
+| # | Role | Role ID | Example task |
+| ---: | --- | --- | --- |
+| 1 | HR Operations Expert | `hr-operations-expert` | Build an onboarding checklist or review monthly payroll inputs. |
+| 2 | Hook Creator | `hook-creator` | Write and score opening lines for a Reel, email, or ad. |
+| 3 | Content Researcher | `content-researcher` | Turn a topic into a sourced brief for a writer. |
+| 4 | Copywriter | `copywriter` | Draft a landing page, sales email, or call to action. |
+| 5 | Content Writer (Human-Voice Edition) | `content-writer` | Write a newsletter or article in the author’s voice. |
+| 6 | Algorithms Researcher | `algorithms-researcher` | Compare algorithms against time and memory constraints. |
+| 7 | Media Researcher | `media-researcher` | Trace a story across outlets and verify its original source. |
+| 8 | Lead Hunter | `lead-hunter` | Qualify prospective customers against a buyer profile. |
+| 9 | Video Editor | `video-editor` | Turn footage and a brief into a cut plan with pacing and captions. |
+| 10 | Content Manager | `content-manager` | Plan an editorial calendar and assign owners and review dates. |
+| 11 | Social Media Manager | `social-media-manager` | Adapt a campaign for each social channel and plan its rollout. |
+| 12 | SEO Writer | `seo-writer` | Write a search-focused article that answers the reader’s question. |
+| 13 | SEO Specialist | `seo-specialist` | Audit search visibility and prioritize technical and on-page fixes. |
+| 14 | Web Developer | `web-developer` | Build or improve a website from a brief. |
+| 15 | General Researcher | `general-researcher` | Investigate a question and summarize the evidence and gaps. |
+| 16 | Memes Researcher | `memes-researcher` | Trace a meme’s origin and assess its fit for an audience. |
+| 17 | Trends Researcher | `trends-researcher` | Evaluate whether a trend is growing and when to act on it. |
+| 18 | Competitive Analysis Researcher | `competitive-analysis-researcher` | Compare competitors’ offers, positioning, and coverage gaps. |
+| 19 | Sales Closer | `sales-closer` | Prepare a sales conversation and respond to buyer objections. |
+| 20 | Brand Strategist | `brand-strategist` | Define a brand’s audience, positioning, and messaging. |
+| 21 | Account Manager | `account-manager` | Turn a client request into a brief and align expectations. |
+| 22 | Creative Director | `creative-director` | Develop campaign concepts and choose a creative direction. |
+| 23 | Graphic Designer | `graphic-designer` | Translate a brief into a visual layout and design specifications. |
+| 24 | Scriptwriter | `scriptwriter` | Write a video or audio script with dialogue and timing. |
+| 25 | Content Producer | `content-producer` | Plan a shoot, production schedule, and asset handoffs. |
+| 26 | Creative Project Manager | `creative-project-manager` | Coordinate milestones, dependencies, and approvals. |
+| 27 | PR and Media Relations Specialist | `pr-and-media-relations-specialist` | Match a story to relevant outlets and prepare a pitch. |
+| 28 | Influencer and Partnerships Manager | `influencer-and-partnerships-manager` | Evaluate potential partners and draft a collaboration brief. |
+| 29 | Performance Marketer | `performance-marketer` | Plan paid campaign tests, budgets, and success criteria. |
+| 30 | Marketing Analyst | `marketing-analyst` | Interpret campaign data and explain what it supports. |
+| 31 | Email and CRM Manager | `email-and-crm-manager` | Map customer segments and design an email sequence. |
+| 32 | Customer Insights Researcher | `customer-insights-researcher` | Turn customer interviews and feedback into actionable findings. |
+| 33 | Conversion Rate Optimization Specialist | `conversion-rate-optimization-specialist` | Identify conversion friction and design a measurable experiment. |
+| 34 | Editor and Fact-Checker | `editor-and-fact-checker` | Check claims, sources, and clarity before publication. |
 
 ## Quick start
 
